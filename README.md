@@ -4,6 +4,7 @@ Nuit de l'Info 2026 · Frugal AI Challenge (FST, Université de Nouakchott).
 
 Musée 2046 est un musée de l'innovation qui répond aux questions des visiteurs en remontant le temps : d'un 2046 imaginé, par des projections, jusqu'aux vraies découvertes d'avant 2026, chacune avec sa source. Il fonctionne **entièrement sur l'appareil, sans Internet, même la première fois**, et le musée pèse **49,5 Ko compressés**.
 
+- **Démo en ligne : [frugal-ai-challenge.vercel.app](https://frugal-ai-challenge.vercel.app)** (après une première ouverture, elle fonctionne aussi hors ligne)
 - Fiche technique : [docs/FICHE-TECHNIQUE.md](docs/FICHE-TECHNIQUE.md)
 
 ## Le problème
@@ -43,7 +44,7 @@ Le musée fonctionne aussi seul (mode **Musée seul**, par défaut) : il ne tél
 
 Le musée peut s'ouvrir avec une question déjà posée : `index.html?mode=jeu&q=Base%20lunaire%20permanente` ouvre directement l'analyse de cet item ; une question sur un sujet du musée ouvre la bonne salle ; un sujet inconnu affiche « Pas encore dans notre musée ». La question est retirée de l'adresse après usage : recharger ne la repose pas. Paramètres combinables : `q`, `mode` (`seul` ou `jeu`), `lang` (`fr`, `en`, `ar`, `has`).
 
-Côté jeu, il suffit de copier ce dossier dans le site (par exemple sous `musee2046/`) et de brancher le bouton existant :
+Côté jeu, il suffit de brancher le bouton existant sur la version en ligne (`https://frugal-ai-challenge.vercel.app/?mode=jeu`), ou de copier ce dossier dans le site (par exemple sous `musee2046/`) :
 
 ```html
 <dialog id="conservateur" style="width:min(56rem,95vw);height:90vh;padding:0;border:0;border-radius:14px;background:#0b1535">
@@ -53,14 +54,15 @@ Côté jeu, il suffit de copier ce dossier dans le site (par exemple sous `musee
 <script>
   // sujet : la salle ou l'objet regardé par le visiteur, ex. « Base lunaire permanente »
   function ouvrirConservateur(sujet) {
-    const url = 'musee2046/index.html?mode=jeu' + (sujet ? '&q=' + encodeURIComponent(sujet) : '');
+    const url = 'https://frugal-ai-challenge.vercel.app/?mode=jeu' + (sujet ? '&q=' + encodeURIComponent(sujet) : '');
+    // ou, si le dossier est copié dans le site du jeu : 'musee2046/index.html?mode=jeu'
     document.getElementById('cadre-conservateur').src = url;
     document.getElementById('conservateur').showModal();
   }
 </script>
 ```
 
-Même adresse que le jeu, donc pas de blocage entre les deux applications, et le mode hors ligne du musée reste actif.
+Les deux façons fonctionnent : le site en ligne accepte d'être affiché dans le jeu, et il se met à jour à chaque nouvelle version du musée. Copier le dossier garde tout sur la même adresse que le jeu, ce qui est le plus sûr pour le mode hors ligne.
 
 ## Installation et exécution
 
