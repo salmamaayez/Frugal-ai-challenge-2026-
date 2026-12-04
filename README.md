@@ -2,7 +2,7 @@
 
 Nuit de l'Info 2026 · Frugal AI Challenge (FST, Université de Nouakchott).
 
-Musée 2046 est un musée de l'innovation qui répond aux questions des visiteurs en remontant le temps : d'un 2046 imaginé, par des projections, jusqu'aux vraies découvertes d'avant 2026, chacune avec sa source. Il fonctionne **entièrement sur l'appareil, sans Internet, même la première fois**, et le musée pèse **43,1 Ko compressés**.
+Musée 2046 est un musée de l'innovation qui répond aux questions des visiteurs en remontant le temps : d'un 2046 imaginé, par des projections, jusqu'aux vraies découvertes d'avant 2026, chacune avec sa source. Il fonctionne **entièrement sur l'appareil, sans Internet, même la première fois**, et le musée pèse **46,7 Ko compressés**.
 
 - Fiche technique : [docs/FICHE-TECHNIQUE.md](docs/FICHE-TECHNIQUE.md)
 - Script de la vidéo de démonstration : [docs/SCRIPT-VIDEO.md](docs/SCRIPT-VIDEO.md)

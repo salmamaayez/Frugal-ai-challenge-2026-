@@ -28,7 +28,7 @@ Opened by double-click from a USB copy, from a local Wi-Fi server in a classroom
 ## Brand Commitments
 - Name: « Musée 2046 » / « Une IA accessible à tous, même sans Internet ». Icon: `icone.svg`.
 - The museum has its own identity; it does not copy the game's per-level looks. The link to the game is through content (rooms, items).
-- Standing preference (chosen by the user over the rolled directions): a classic museum look, played straight. Craft bar: the Louvre's website (louvre.fr): sober, generous space, large titles, very clear object records.
+- Standing preference (chosen by the user on 2026-12-04, replacing the earlier classic white museum): a night museum in the colours of the Nuit de l'Info 2026 national subject (night-blue sky, moon yellow, CSS starfield and moon) with a 2006 → 2026 → 2046 time-travel band on the home page. Legibility and the 60 KB gzip budget still come first.
 
 ## Evidence on Hand
 Two sourced museum rooms (14 steps), 23 technology bricks with real origins, the game's two rooms (8 items) in `tools/jeu/*.json`, test scripts with measured results (`tools/tester-recherche.js`, `tools/tester-analyse.js`, `tools/budget.js`). No user testimonials or usage statistics exist; none may be invented.

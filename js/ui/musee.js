@@ -10,12 +10,20 @@
     const jeu = ui.jeuActif() && ctx.jeu;
     const boutons = exemples.map(q => `<button type="button" data-action="exemple">${esc(q)}</button>`).join('') +
       (jeu ? `<button type="button" data-action="exemple" lang="fr">${esc(jeu.salles[jeu.salles.length - 1].items[0].nom)}</button>` : '');
-    return `<h1>${T('titre')}</h1>
-      <p class="intro">${T('intro')}</p>
+    return `<div class="hero">
+        <p class="surtitre">${T('sousTitre')}</p>
+        <h1>${T('titre')}</h1>
+        <p class="intro">${T('intro')}</p>
+        <ul class="preuves">${t('preuves').map(([v, l]) => `<li><strong>${esc(v)}</strong> ${esc(l)}</li>`).join('')}</ul>
+      </div>
+      ${voyage()}
       <form class="question" role="search" data-action="question">
         <label for="q">${T('questionLabel')}</label>
-        <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="${T('questionAide')}">
-        <button type="submit" class="btn-plein">${T('demander')}</button>
+        <div class="invite">
+          <span class="curseur-invite" aria-hidden="true">›</span>
+          <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="${T('questionAide')}">
+          <button type="submit" class="btn-plein">${T('demander')}</button>
+        </div>
       </form>
       <p id="apercu" class="apercu" hidden></p>
       <p class="exemples"><span>${T('essaie')}</span> ${boutons}</p>
@@ -26,12 +34,29 @@
       ${choixMode()}`;
   }
 
+  // Le voyage dans le temps du sujet national : 2006 → 2026 (réel) → 2046 (projections puis fiction). Décor, en CSS seulement.
+  const voyage = () => `<div class="voyage" aria-hidden="true">
+      <div class="voyage-statuts">${badge('reel')}${badge('projection')}${badge('fiction')}</div>
+      <div class="voyage-barre"><span class="voyage-ici"></span></div>
+      <div class="voyage-annees"><span>2006</span><span class="ici">2026 · ${T('aujourdhui')}</span><span>2046</span></div>
+    </div>`;
+
   // Plan des salles : une ligne par salle (numéro, titre, résumé), comme le plan affiché à l'entrée d'un musée.
-  const ligneSalle = (href, numero, titre, resume, meta, lang = '') => `<li><a href="${href}">
+  const ligneSalle = (href, numero, titre, resume, meta, lang = '', extra = '') => `<li><a href="${href}">
       <span class="numero">${esc(numero)}</span><span class="titre-salle"${lang}>${esc(titre)}</span>
-      <span class="resume"${lang}>${esc(resume)}</span><span class="meta">${esc(meta)}</span></a></li>`;
-  const carteSalle = s => ligneSalle('#/salle/' + encodeURIComponent(s.id), ui.numeroSalle(s), tr(s.titre), tr(s.resume),
-    t('nbEtapes', { n: M.construireFrise(D, s.racine).length }));
+      <span class="resume"${lang}>${esc(resume)}</span><span class="meta">${esc(meta)}</span>${extra}</a></li>`;
+  // Mini-frise d'une salle : un repère par étape, de la plus ancienne à 2046 (forme = statut). Décor : le texte dit déjà tout.
+  const miniFrise = etapes => {
+    const e = etapes.slice().sort((a, b) => a.annee - b.annee);
+    return `<span class="mini-frise" aria-hidden="true"><span class="mini-annee">${e[0].annee}</span>
+      <span class="mini-points">${e.map(x => `<i class="mini-${x.statut}"></i>`).join('')}</span>
+      <span class="mini-annee">${e[e.length - 1].annee}</span></span>`;
+  };
+  const carteSalle = s => {
+    const etapes = M.construireFrise(D, s.racine);
+    return ligneSalle('#/salle/' + encodeURIComponent(s.id), ui.numeroSalle(s), tr(s.titre), tr(s.resume),
+      t('nbEtapes', { n: etapes.length }), '', miniFrise(etapes));
+  };
   const carteSalleJeu = s => ligneSalle('#/jeu', t('jeuSalle', { a: s.debut, b: s.fin }), s.items[0].nom,
     s.items.slice(1).map(x => x.nom).join(' · '), t('nbItems', { n: s.items.length }), ' lang="fr"');
 
@@ -119,8 +144,8 @@
          <p class="cartel"><span class="annee-courte">${e.annee}</span> ${badge(e.statut)}</p>
          <p>${esc(tr(e[etat.niveau]))}</p>
          ${e.source ? `<p class="meta">${T('source')} ${lienExterne(e.source.url, e.source.titre)}</p>` : ''}
-         <p class="actions"><a href="#etape-${e.id}" data-cible="etape-${e.id}">${T('voirFrise')}</a>
-           <button type="button" data-action="ecouter" data-etape="${e.id}">${icone.son} ${T('ecouter')}</button></p>`
+         <p class="actions"><a href="#etape-${rep.etape}" data-cible="etape-${rep.etape}">${T('voirFrise')}</a>
+           <button type="button" data-action="ecouter" data-etape="${rep.etape}">${icone.son} ${T('ecouter')}</button></p>`
       : `<p>${T('sujetSalle')} ${esc(tr(s.resume))}</p>`;
     return `<section class="reponse-musee" aria-labelledby="titre-reponse">
       <p class="rappel">${T('reponseA', { q: rep.q })}</p>

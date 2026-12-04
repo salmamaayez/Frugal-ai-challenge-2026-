@@ -37,7 +37,7 @@ Item du jeu ──► lecture de la description (rôle de chaque phrase) ──�
 |---|---|
 | Recherche TF-IDF plutôt qu'un modèle de langage | 0 octet de modèle ; environ 0,04 à 0,06 ms par question |
 | Contenu écrit et sourcé par l'équipe | l'IA parcourt l'arbre et n'invente pas ; elle dit « je ne sais pas » sous le seuil |
-| Budget de poids vérifié à chaque commit (`tools/budget.js`) | musée : 119,1 Ko brut / **43,1 Ko gzip** (budget 60) ; extension jeu : 68 Ko / **24,8 Ko gzip** (budget 30) |
+| Budget de poids vérifié à chaque commit (`tools/budget.js`) | musée : 132,6 Ko brut / **46,7 Ko gzip** (budget 60) ; extension jeu : 68 Ko / **24,8 Ko gzip** (budget 30) |
 | Extension jeu chargée à la demande | le mode « Musée seul » ne télécharge rien du jeu |
 | Service Worker « cache d'abord » | après la première visite, les fichiers sont servis depuis l'appareil |
 | Aucun serveur, aucun compte, aucune analytics | aucune donnée ne quitte l'appareil |

@@ -1,22 +1,25 @@
-/* Musée 2046 — un musée classique : murs blancs, encre, bronze, filets d'or.
-   Polices système uniquement (0 octet de police) : serif pour les titres et les dates, sans-serif pour la lecture.
+/* Musée 2046 — un musée de nuit, aux couleurs du sujet national 2026 : ciel bleu nuit, lune jaune, voyage 2006 → 2046.
+   Tout le décor est en CSS (dégradés) : 0 image, 0 police téléchargée, rien d'animé si l'utilisateur réduit les animations.
    Propriétés logiques (inline-start…) : la mise en page se retourne seule en arabe (RTL). */
 
 :root {
+  color-scheme: dark;
   --echelle: 1;
-  --fond: #ffffff;          /* murs blancs, comme les salles du Louvre */
-  --carte: #f5f5f2;         /* pierre grise des notices */
-  --texte: #1c1b19;         /* encre */
-  --doux: #57534a;          /* légendes : 7:1 sur le fond */
-  --accent: #7a5512;        /* bronze : liens et accents, 6:1 */
-  --accent-clair: #ecebe6;  /* survol : pierre un ton plus sombre */
-  --or: #b8963e;            /* filets décoratifs seulement, jamais du texte */
-  --bord: #d9d7d0;          /* filets */
-  --bord-fort: #6f6a5f;     /* bords des champs : 5:1 */
-  --reel: #1d6b35;
-  --projection: #8a5300;
-  --fiction: #6b2fa3;
-  --focus: #b4470f;
+  --fond: #0b1535;          /* nuit */
+  --ciel: #17296e;          /* haut du ciel, comme l'affiche du sujet */
+  --carte: #121f4a;         /* notices */
+  --texte: #f4f1e8;         /* blanc chaud : 15:1 sur la nuit */
+  --doux: #b9c1de;          /* légendes : 9:1 */
+  --accent: #ffd45c;        /* jaune lune : liens, dates, bouton principal */
+  --accent-clair: rgba(255, 255, 255, .07);
+  --or: rgba(255, 212, 92, .55);   /* filets */
+  --bord: rgba(185, 193, 222, .2);
+  --bord-fort: #8a95c4;     /* bords des champs : 5:1 */
+  --reel: #6fe3a1;
+  --projection: #ffa86b;
+  --fiction: #cdb2ff;
+  --focus: #5ce1ff;
+  --sur-accent: #0b1535;
   --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Noto Serif", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
 }
@@ -25,85 +28,128 @@
   --sans: "Noto Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro", sans-serif;
 }
 
-.contraste {
-  --fond: #000; --carte: #000; --texte: #fff; --doux: #fff;
-  --accent: #ffde59; --accent-clair: #222; --or: #ffde59; --bord: #fff; --bord-fort: #fff;
-  --reel: #7dff9b; --projection: #ffd166; --fiction: #e0b3ff; --focus: #00e5ff;
+.contraste {                /* contraste élevé : même nuit, plus profonde ; texte blanc pur (19:1), jaune vif, filets nets */
+  --fond: #050a1f; --ciel: #050a1f; --carte: #0b1433; --texte: #fff; --doux: #fff;
+  --accent: #ffde59; --accent-clair: rgba(255, 255, 255, .12); --or: #ffde59; --bord: rgba(255, 255, 255, .7); --bord-fort: #fff;
+  --reel: #7dff9b; --projection: #ffc285; --fiction: #e0c8ff; --focus: #00e5ff; --sur-accent: #050a1f;
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-html { font-size: calc(100% * var(--echelle)); -webkit-text-size-adjust: 100%; }
+html { font-size: calc(100% * var(--echelle)); -webkit-text-size-adjust: 100%; background: var(--fond); }
 body {
-  margin: 0;
-  background: var(--fond);
+  position: relative; isolation: isolate; margin: 0; min-height: 100vh; overflow-x: hidden;
+  background: linear-gradient(var(--ciel), var(--fond) 34rem) no-repeat, var(--fond);
   color: var(--texte);
   font: 1.0625rem/1.65 var(--sans);
 }
 [dir="rtl"] body { line-height: 1.85; }
-::selection { background: var(--accent-clair); color: var(--texte); }
+::selection { background: var(--accent); color: var(--sur-accent); }
+
+/* Ciel étoilé : un motif de quelques points répété, qui s'efface vers le bas (lecture d'abord). */
+body::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 40rem; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 27% 62%, #fff, transparent),
+    radial-gradient(1px 1px at 41% 32%, #fffbe0, transparent),
+    radial-gradient(1.5px 1.5px at 58% 78%, #fff, transparent),
+    radial-gradient(1px 1px at 69% 11%, #fff, transparent),
+    radial-gradient(1px 1px at 83% 47%, #fffbe0, transparent),
+    radial-gradient(1.5px 1.5px at 93% 86%, #fff, transparent),
+    radial-gradient(1px 1px at 5% 92%, #fff, transparent);
+  background-size: 260px 260px;
+  opacity: .55;
+  -webkit-mask-image: linear-gradient(#000, transparent);
+  mask-image: linear-gradient(#000, transparent);
+}
+/* La lune de l'affiche, en haut de la page (grands écrans seulement : jamais derrière le texte). */
+body::after {
+  content: none; position: absolute; z-index: -1; pointer-events: none;
+  top: 6.5rem; inset-inline-end: max(2rem, calc(50% - 41rem));
+  width: 11rem; height: 11rem; border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 34%, rgba(196, 160, 40, .45) 0 9%, transparent 10%),
+    radial-gradient(circle at 62% 26%, rgba(196, 160, 40, .35) 0 6%, transparent 7%),
+    radial-gradient(circle at 56% 62%, rgba(196, 160, 40, .4) 0 13%, transparent 14%),
+    radial-gradient(circle at 26% 70%, rgba(196, 160, 40, .3) 0 5%, transparent 6%),
+    radial-gradient(circle at 38% 36%, #fffbe0, #ffe48a 55%, #f1c73f);
+  box-shadow: 0 0 60px rgba(255, 212, 92, .35), 0 0 140px rgba(255, 212, 92, .15);
+}
+@media (min-width: 76rem) { body::after { content: ""; } }
+.contraste body::before { content: none; }              /* pas d'étoiles derrière le texte ; la lune reste */
 
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: 2px; }
-.contraste a { text-decoration: underline; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.passer { position: absolute; inset-inline-start: .5rem; top: -4rem; z-index: 10; padding: .6rem 1rem; background: var(--texte); color: var(--fond); }
+.passer { position: absolute; inset-inline-start: .5rem; top: -4rem; z-index: 10; padding: .6rem 1rem; background: var(--accent); color: var(--sur-accent); }
 .passer:focus { top: .5rem; }
 
 .ico { width: 1.15em; height: 1.15em; flex: none; fill: currentColor; }
 .ico .trait { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 
-/* ---------- En-tête : bandeau blanc, nom du musée, filet d'or ---------- */
+/* ---------- En-tête : nom du musée sous un croissant de lune, filet jaune ---------- */
 .entete {
   display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem;
   padding: .75rem clamp(1rem, 4vw, 2.5rem);
-  background: var(--fond);
   border-bottom: 1px solid var(--or);
   view-transition-name: entete;
 }
 .marque {
-  font-family: var(--serif); font-size: 1.25rem; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--texte); text-decoration: none; display: inline-flex; align-items: center; gap: .5rem;
+  font: 800 1.15rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--texte); text-decoration: none; display: inline-flex; align-items: center; gap: .55rem;
 }
+[dir="rtl"] .marque { letter-spacing: 0; }
+.lune { width: 1.6rem; height: 1.6rem; fill: var(--accent); filter: drop-shadow(0 0 6px rgba(255, 212, 92, .6)); }
+.contraste .lune { filter: none; }
 .nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
 .nav a {
   display: inline-flex; align-items: center; min-height: 44px;
   color: var(--texte); text-decoration: none; font-size: .95rem;
   border-bottom: 2px solid transparent;
 }
-.nav a:hover { border-bottom-color: var(--bord); }
-.nav a[aria-current="page"] { border-bottom-color: var(--accent); font-weight: 600; }
-.reglages { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-inline-start: auto; font-size: .9rem; }
-.groupe { display: inline-flex; }
-.groupe button + button { margin-inline-start: -1px; }
+.nav a:hover { border-bottom-color: var(--bord-fort); }
+.nav a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--accent); font-weight: 600; }
+/* Réglages : une seule barre discrète, en pilule ; le choix actif est en jaune. */
+.reglages {
+  display: flex; flex-wrap: wrap; gap: .15rem; align-items: center; margin-inline-start: auto; font-size: .88rem;
+  padding: .2rem; border: 1px solid var(--bord); border-radius: 999px; background: rgba(255, 255, 255, .04);
+}
+.reglages button, .reglages select { border-color: transparent; border-radius: 999px; padding-inline: .8rem; }
+.reglages select { background: transparent; padding-inline-end: .4rem; }
+.reglages select option { background: var(--carte); color: var(--texte); }
+.reglages button:hover { border-color: transparent; }
+.groupe { display: inline-flex; padding: 0 .15rem; border-inline: 1px solid var(--bord); }
+.contraste .reglages { border-color: var(--bord); }
 .reseau { font-size: .85rem; color: var(--doux); display: inline-flex; align-items: center; gap: .4rem; }
 .reseau::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; }
-.reseau.on::before { background: var(--reel); }
+.reseau.on::before { background: var(--reel); box-shadow: 0 0 8px var(--reel); }
 .reseau.off { color: var(--projection); font-weight: 600; }
 
-/* ---------- Contrôles : angles droits, trait d'encre ---------- */
+/* ---------- Contrôles ---------- */
 button, select, input { font: inherit; color: inherit; }
 button, select {
   min-height: 44px; min-width: 44px; padding: .45rem .9rem;
   display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
   background: transparent; color: var(--texte);
-  border: 1px solid var(--texte); border-radius: 2px;
+  border: 1px solid var(--bord-fort); border-radius: 4px;
   cursor: pointer;
 }
-select { background: var(--fond); }
-button:hover { background: var(--accent-clair); }
-button[aria-pressed="true"], .btn-plein { background: var(--texte); color: var(--fond); }
-.btn-plein:hover { background: var(--accent); border-color: var(--accent); }
-.contraste button[aria-pressed="true"], .contraste .btn-plein { background: var(--accent); color: #000; }
+select { background: var(--carte); }
+button:hover { background: var(--accent-clair); border-color: var(--texte); }
+button[aria-pressed="true"], .btn-plein { background: var(--accent); color: var(--sur-accent); border-color: var(--accent); }
+.btn-plein { font-weight: 700; }
+.btn-plein:hover { background: #ffe48a; border-color: #ffe48a; }
+.contraste .btn-plein:hover { background: #fff; border-color: #fff; }
 
 /* ---------- Page ---------- */
 main { max-width: 50rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem) 5rem; }
 main:focus { outline: none; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; }
-h1 { font-size: clamp(2.1rem, 1.3rem + 3.2vw, 3.4rem); line-height: 1.1; letter-spacing: -.015em; margin: 0 0 1rem; }
+h1 { font-size: clamp(2.1rem, 1.3rem + 3.2vw, 3.5rem); line-height: 1.08; letter-spacing: -.015em; margin: 0 0 1rem; }
 h2 { font-size: 1.6rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
 h3 { font-size: 1.2rem; line-height: 1.3; margin: 1.5rem 0 .4rem; }
 p, li, dd { max-width: 68ch; }
@@ -112,52 +158,132 @@ p, li, dd { max-width: 68ch; }
 .cle { font-weight: 600; }
 .fil { font-size: .92rem; color: var(--doux); margin: 0 0 .75rem; }
 
-/* ---------- Accueil : la question, puis le plan des salles ---------- */
-.question { display: flex; flex-wrap: wrap; gap: .5rem; margin: 2rem 0 .5rem; }
-.question label { flex-basis: 100%; font-family: var(--serif); font-size: 1.3rem; }
-.question input {
-  flex: 1 1 16rem; min-height: 56px; padding: .6rem .9rem;
-  background: var(--fond); color: var(--texte);
-  border: 1px solid var(--bord-fort); border-radius: 2px;
+/* ---------- Accueil : surtitre, titre, voyage 2006 → 2046 ---------- */
+.surtitre {
+  display: inline-block; margin: 0 0 1.1rem; padding: .3rem .75rem;
+  background: var(--accent); color: var(--sur-accent);
+  font-size: .9rem; font-weight: 700; letter-spacing: .02em; text-wrap: balance;
+  transform: rotate(-1.5deg);
+  box-shadow: .25rem .25rem 0 rgba(0, 0, 0, .25);
 }
-.question input::placeholder { color: var(--doux); }
-.question button { min-height: 56px; padding-inline: 1.6rem; font-weight: 600; }
+[dir="rtl"] .surtitre { transform: rotate(1.5deg); }
+.hero h1 { text-shadow: 0 2px 24px rgba(11, 21, 53, .8); }
+
+.voyage { margin: 2rem 0 .5rem; font-size: .85rem; }
+.voyage-statuts { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; margin-bottom: .5rem; }
+.voyage-statuts .badge:nth-child(2) { justify-self: start; }
+.voyage-barre {
+  position: relative; height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--reel) 0 50%, var(--projection) 50% 96%, var(--fiction) 96%);
+}
+[dir="rtl"] .voyage-barre { transform: scaleX(-1); }
+.voyage-barre::after {                    /* 2046 : la fiction, un losange */
+  content: ""; position: absolute; right: -.45rem; top: 50%; width: .9rem; height: .9rem;
+  background: var(--fiction); transform: translateY(-50%) rotate(45deg);
+  box-shadow: 0 0 12px var(--fiction);
+}
+.voyage-ici {                             /* 2026 : vous êtes ici */
+  position: absolute; left: 50%; top: 50%; width: 1.15rem; height: 1.15rem;
+  border-radius: 50%; background: var(--accent); border: 3px solid var(--fond);
+  transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--accent), 0 0 18px var(--accent);
+}
+.voyage-annees { display: grid; grid-template-columns: 1fr auto 1fr; margin-top: .6rem; color: var(--doux); font-variant-numeric: lining-nums tabular-nums; }
+.voyage-annees span:last-child { text-align: end; }
+.voyage-annees .ici { color: var(--accent); font-weight: 700; }
+
+/* Les trois preuves de frugalité, sous le titre */
+.preuves { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding: 0; margin: 1.5rem 0 0; list-style: none; color: var(--doux); font-size: .95rem; }
+.preuves li { display: flex; align-items: baseline; gap: .45rem; }
+.preuves strong { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+
+/* ---------- Question : le « prompt » de la machine à remonter le temps ---------- */
+.question { margin: 2.5rem 0 .5rem; }
+.question label { display: block; margin-bottom: .6rem; font-family: var(--serif); font-size: 1.3rem; }
+.invite {
+  display: flex; align-items: center; gap: .5rem; padding: .4rem;
+  background: rgba(6, 12, 34, .75); border: 1px solid var(--bord-fort); border-radius: 12px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.invite:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 212, 92, .25), 0 0 40px rgba(255, 212, 92, .15); }
+.curseur-invite { padding-inline-start: .6rem; font: 700 1.6rem/1 var(--sans); color: var(--accent); }
+[dir="rtl"] .curseur-invite { transform: scaleX(-1); }
+.question input {
+  flex: 1; min-width: 0; min-height: 52px; padding: .5rem .25rem;
+  background: transparent; color: var(--texte); border: 0; font-size: 1.1rem;
+}
+.question input:focus { outline: none; }
+.question input::placeholder { color: var(--doux); opacity: 1; }
+.question button { min-height: 52px; padding-inline: 1.6rem; border-radius: 9px; }
+.contraste .invite { background: var(--fond); border-width: 2px; }
 
 .apercu { margin: .25rem 0 1rem; color: var(--doux); }
 .lien { background: none; border: 0; padding: .3rem .1rem; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; text-align: start; }
 .lien:hover { background: none; text-decoration-thickness: 2px; }
 
-.exemples { display: flex; flex-direction: column; align-items: flex-start; gap: 0; color: var(--doux); }
+/* Questions d'exemple : des pastilles */
+.exemples { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1rem 0; color: var(--doux); font-size: .95rem; }
 .exemples button {
-  border: 0; padding: .3rem 0; background: none; color: var(--accent);
-  text-decoration: underline; text-underline-offset: .2em; text-align: start;
+  padding: .4rem 1rem; border: 1px solid var(--or); border-radius: 999px;
+  background: rgba(255, 212, 92, .06); color: var(--texte); text-align: start; line-height: 1.35;
 }
-.exemples button:hover { background: none; text-decoration-thickness: 2px; }
+.exemples button:hover { background: rgba(255, 212, 92, .16); border-color: var(--accent); }
 
+/* ---------- Notices encadrées : réponse, avis, simulateur, mode ---------- */
 .reponse:empty { display: none; }
-.reponse { margin: 1.5rem 0; padding: 1.25rem 1.5rem; background: var(--carte); border: 1px solid var(--bord); }
-.reponse h2 { margin-top: 0; }
-
-.salles { list-style: none; padding: 0; margin: 1rem 0 0; border-top: 1px solid var(--or); }
-.salles li { max-width: none; border-bottom: 1px solid var(--bord); }
-.salles a {
-  display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1.5rem;
-  padding: 1.25rem 0; color: var(--texte); text-decoration: none;
+.reponse, .reponse-musee, .verdict, .simulateur, .mode {
+  margin: 1.75rem 0 2.25rem; padding: 1.25rem 1.5rem;
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 6px;
 }
-.salles a > * { grid-column: 2; }
-.salles .numero { grid-column: 1; grid-row: 1 / span 3; font-family: var(--serif); font-size: 1.05rem; color: var(--accent); padding-top: .2rem; font-variant-numeric: lining-nums tabular-nums; }
-.salles .titre-salle { font-family: var(--serif); font-size: 1.4rem; line-height: 1.25; }
-.salles .resume { color: var(--doux); margin: .25rem 0; }
-.salles a:hover .titre-salle { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.reponse h2 { margin-top: 0; }
+.reponse-musee { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 40px rgba(255, 212, 92, .12); }
+.reponse-musee h2, .verdict h2, .simulateur h2 { margin-top: 0; }
+.reponse-musee .titre-objet { font-size: 1.45rem; margin: .5rem 0 .3rem; }
+.annee-courte { font-family: var(--serif); font-size: 1.15rem; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; }
+
+.mode legend { font-family: var(--serif); font-size: 1.15rem; padding: 0 .4rem; }
+.mode label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-inline-end: 1.5rem; cursor: pointer; }
+.mode input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+
+/* ---------- Plan des salles : des portes vers le passé ---------- */
+/* Des cartes, comme les portes des salles ; chacune montre sa mini-frise. */
+.salles { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1rem; }
+.salles li { max-width: none; display: flex; }
+.salles a {
+  position: relative; flex: 1; display: flex; flex-direction: column; gap: .35rem;
+  padding: 1.35rem 1.4rem 1.2rem; color: var(--texte); text-decoration: none;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015));
+  border: 1px solid var(--bord); border-radius: 14px; overflow: hidden;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.salles a::before {                       /* le haut de la porte s'allume au survol */
+  content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--accent); opacity: .35; transition: opacity .2s;
+}
+.salles .numero { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; }
+[dir="rtl"] .salles .numero { letter-spacing: 0; font-size: .9rem; }
+.salles .titre-salle { font-family: var(--serif); font-size: 1.4rem; line-height: 1.2; }
+.salles .resume { color: var(--doux); font-size: .97rem; flex: 1; }
+.salles .meta { margin: .4rem 0 0; }
+.salles a:hover { border-color: var(--accent); box-shadow: 0 10px 30px rgba(0, 0, 0, .3), 0 0 30px rgba(255, 212, 92, .1); }
+.salles a:hover::before { opacity: 1; }
+.salles a:hover .titre-salle { color: var(--accent); }
+.contraste .salles a { background: var(--carte); }
+
+.mini-frise { display: flex; align-items: center; gap: .6rem; margin-top: .5rem; padding-top: .8rem; border-top: 1px solid var(--bord); font-size: .8rem; color: var(--doux); font-variant-numeric: lining-nums tabular-nums; }
+.mini-points { flex: 1; display: flex; justify-content: space-between; align-items: center; position: relative; }
+.mini-points::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 1px; background: var(--bord-fort); }
+.mini-points i { position: relative; width: .6rem; height: .6rem; }
+.mini-reel { background: var(--reel); border-radius: 50%; }
+.mini-projection { background: var(--projection); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.mini-fiction { background: var(--fiction); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); width: .75rem !important; height: .75rem !important; }
 
 /* ---------- Statuts : forme + mot, jamais la couleur seule ---------- */
 .legende { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; list-style: none; font-size: .92rem; color: var(--doux); }
 .badge {
   display: inline-flex; align-items: center; gap: .4rem;
-  font-family: var(--sans); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  font-family: var(--sans); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
 }
 [dir="rtl"] .badge { letter-spacing: 0; font-size: .9rem; }
-.badge::before { content: ""; width: .65em; height: .65em; background: currentColor; flex: none; }
+.badge::before { content: ""; width: .7em; height: .7em; background: currentColor; flex: none; }
 .badge-reel { color: var(--reel); }
 .badge-reel::before { border-radius: 50%; }
 .badge-projection { color: var(--projection); }
@@ -168,85 +294,118 @@ p, li, dd { max-width: 68ch; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 1.25rem 0; }
 .rappel { margin: 0 0 1rem; font-size: .95rem; color: var(--doux); }
 
-/* ---------- Frise : une colonne de dates, des cartels ---------- */
-.frise { list-style: none; padding: 0; margin: 2rem 0; border-top: 1px solid var(--or); }
-.frise > li { max-width: none; border-bottom: 1px solid var(--bord); }
-.etape { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1.5rem; padding: 1.5rem 0; }
+/* ---------- Frise : la ligne du temps, de 2046 aux vraies découvertes ---------- */
+.frise { list-style: none; padding: 0; margin: 2rem 0; }
+.frise > li { max-width: none; }
+.etape {
+  position: relative;
+  display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 2.75rem;
+  padding: 1.5rem 0; border-radius: 6px;
+}
+/* La ligne du temps, entre la colonne des dates et le cartel */
+.etape::before {
+  content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(7.5rem + 1.375rem - 1px);
+  width: 2px; background: var(--bord);
+}
+.frise > li:first-child .etape::before { inset-block-start: 2.1rem; }
+.frise > li:last-child .etape::before { inset-block-end: auto; height: 2.1rem; }
+/* Le repère de chaque étape : la forme de son statut */
+.etape::after {
+  content: ""; position: absolute; inset-block-start: 1.75rem; inset-inline-start: calc(7.5rem + 1.375rem - .45rem);
+  width: .9rem; height: .9rem; background: var(--doux);
+}
+.st-reel .etape::after { background: var(--reel); border-radius: 50%; box-shadow: 0 0 10px var(--reel); }
+.st-projection .etape::after { background: var(--projection); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.st-fiction .etape::after { background: var(--fiction); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.st-reel .etape::before { background: linear-gradient(var(--reel), var(--reel)) center / 2px 100% no-repeat; opacity: .45; }
+
 .etape:focus { outline: 3px solid var(--focus); outline-offset: 4px; }
 .etape .annee {
-  margin: 0; font-family: var(--serif); font-size: 2.1rem; line-height: 1; color: var(--texte);
-  font-variant-numeric: lining-nums tabular-nums;
+  margin: 0; font-family: var(--serif); font-size: 2.1rem; line-height: 1; color: var(--accent);
+  font-variant-numeric: lining-nums tabular-nums; text-align: end; padding-inline-end: .5rem;
+}
+/* « Vos souvenirs du futur commencent à s'effacer » : les années à venir sont en filigrane. */
+@supports (-webkit-text-stroke: 1px) {
+  .st-projection .etape .annee, .st-fiction .etape .annee { color: transparent; -webkit-text-stroke: 1px var(--accent); }
+  .st-fiction .etape .annee { text-shadow: 0 0 18px rgba(255, 212, 92, .45); }
+  .contraste .st-projection .etape .annee, .contraste .st-fiction .etape .annee { color: var(--accent); -webkit-text-stroke: 0; text-shadow: none; }
 }
 .etape .corps > :first-child { margin-top: 0; }
 .etape h2 { font-size: 1.45rem; margin: 0 0 .3rem; }
 .etape h3 { margin: 0 0 .3rem; }
 .cartel { margin: 0 0 .75rem; display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; }
-.etape.trouvee, .etape.en-lecture { background: var(--carte); outline: 1px solid var(--accent); padding-inline: 1rem; margin-inline: -1rem; }
+.etape.trouvee, .etape.en-lecture {
+  background: var(--carte); outline: 1px solid var(--accent);
+  padding-inline: 1rem; margin-inline: -1rem;
+  box-shadow: 0 0 40px rgba(255, 212, 92, .1);
+}
+.etape.trouvee::before { inset-inline-start: calc(1rem + 7.5rem + 1.375rem - 1px); }
+.etape.trouvee::after { inset-inline-start: calc(1rem + 7.5rem + 1.375rem - .45rem); }
 .etape.en-lecture { outline-width: 2px; }
 .etape details { margin: .75rem 0; }
 .etape summary { cursor: pointer; color: var(--accent); min-height: 44px; display: flex; align-items: center; }
 .etape summary:hover { text-decoration: underline; }
 .etape details h3 { font-size: 1rem; font-family: var(--sans); font-weight: 600; margin: .75rem 0 .2rem; }
 
-/* ---------- Notices encadrées : réponse, avis, simulateur, mode ---------- */
-.reponse-musee, .verdict, .simulateur, .mode {
-  margin: 1.75rem 0 2.25rem; padding: 1.25rem 1.5rem;
-  background: var(--carte); border: 1px solid var(--bord);
-}
-.reponse-musee { border-color: var(--accent); }
-.reponse-musee h2, .verdict h2, .simulateur h2 { margin-top: 0; }
-.reponse-musee .titre-objet { font-size: 1.45rem; margin: .5rem 0 .3rem; }
-.annee-courte { font-family: var(--serif); font-size: 1.15rem; font-variant-numeric: lining-nums tabular-nums; }
-
-.mode legend { font-family: var(--serif); font-size: 1.15rem; padding: 0 .4rem; }
-.mode label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-inline-end: 1.5rem; cursor: pointer; }
-.mode input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
-
 /* ---------- Jeu : items, avis, lecture de la description, simulateur ---------- */
-.verdict-mini { font-size: .85rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.verdict-mini { font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 [dir="rtl"] .verdict-mini { letter-spacing: 0; }
 .verdict { border-width: 2px; border-color: currentColor; }
 .verdict p, .verdict li { color: var(--texte); }
 .verdict .meta { color: var(--doux); }
 .verdict-plausible { color: var(--reel); }
 .verdict-ambitieux { color: var(--projection); }
-.verdict-speculatif { color: var(--focus); }
+.verdict-speculatif { color: var(--fiction); }
 .verdict-inconnu { color: var(--doux); }
 .lecture dt { font-family: var(--serif); font-size: 1.1rem; margin-top: 1.25rem; }
-.lecture dd { margin: .4rem 0 0; padding-inline-start: 1rem; border-inline-start: 1px solid var(--or); }
+.lecture dd { margin: .4rem 0 0; padding-inline-start: 1rem; border-inline-start: 2px solid var(--or); }
 
 .curseurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem 2rem; }
 .curseur { display: flex; flex-direction: column; gap: .2rem; font-size: .95rem; }
-.curseur output { font-family: var(--serif); font-size: 1.1rem; font-variant-numeric: lining-nums tabular-nums; }
+.curseur output { font-family: var(--serif); font-size: 1.1rem; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; }
 .curseur input { width: 100%; min-height: 44px; accent-color: var(--accent); }
 
 /* ---------- Mesures ---------- */
 table { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
 th, td { text-align: start; padding: .5rem .6rem; border-bottom: 1px solid var(--bord); }
 thead th { font-weight: 600; border-bottom-color: var(--or); }
+tfoot th { color: var(--accent); }
 td.n, th.n { text-align: end; }
 .tableau { overflow-x: auto; }
 dl.fiche { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.5rem; }
 dl.fiche dt { color: var(--doux); }
-dl.fiche dd { margin: 0; }
+dl.fiche dd { margin: 0; overflow-wrap: anywhere; }
 .noscript { padding: 1rem; text-align: center; }
 
-/* ---------- Petits écrans : la colonne des dates passe au-dessus ---------- */
+/* ---------- Pied de page : le défi et la promesse de vie privée ---------- */
+.pied { max-width: 50rem; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 2rem) 3rem; border-top: 1px solid var(--or); color: var(--doux); font-size: .88rem; }
+.pied p { margin: .3rem 0; display: flex; align-items: center; gap: .5rem; }
+.pied .lune { width: 1.1rem; height: 1.1rem; }
+
+/* ---------- Petits écrans : la colonne des dates passe au-dessus, la ligne du temps à gauche ---------- */
 @media (max-width: 40rem) {
-  .reglages { margin-inline-start: 0; }
-  .etape, .salles a { grid-template-columns: minmax(0, 1fr); }
-  .etape .annee { font-size: 1.6rem; margin-bottom: .5rem; }
-  .salles .numero { grid-row: auto; grid-column: 1; }
-  .salles a > * { grid-column: 1; }
-  .reponse-musee, .verdict, .simulateur, .mode { padding: 1rem; }
+  .reglages { margin-inline-start: 0; width: 100%; flex-wrap: nowrap; justify-content: space-between; }
+  .reglages select { min-width: 0; width: 6.5rem; flex: 1 1 auto; padding-inline: .6rem .2rem; }
+  .reglages button { min-width: 40px; padding-inline: .5rem; }
+  .preuves { gap: .25rem 1.25rem; }
+  .question button { padding-inline: 1rem; }
+  .etape, .etape.trouvee, .etape.en-lecture { grid-template-columns: minmax(0, 1fr); padding-inline: 1.9rem .75rem; margin-inline: 0; }
+  .etape::before, .etape.trouvee::before { inset-inline-start: .7rem; }
+  .etape::after, .etape.trouvee::after { inset-inline-start: calc(.7rem + 1px - .45rem); inset-block-start: 1.85rem; }
+  .etape .annee { font-size: 1.7rem; margin-bottom: .5rem; text-align: start; }
+  .reponse, .reponse-musee, .verdict, .simulateur, .mode { padding: 1rem; }
+  .voyage-annees .ici { font-size: .8rem; }
 }
 
-/* ---------- Mouvement : un seul moment, le passage d'une salle à l'autre ---------- */
+/* ---------- Mouvement : discret, et coupé si l'utilisateur réduit les animations ---------- */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   ::view-transition-old(root) { animation: 140ms cubic-bezier(.4, 0, 1, 1) both sortie; }
   ::view-transition-new(root) { animation: 260ms cubic-bezier(.16, 1, .3, 1) both entree; }
   .verdict { transition: color .25s, border-color .25s; }
+  .voyage-ici { animation: pouls 2.4s ease-in-out infinite; }
+  .salles a:hover { transform: translateY(-3px); }
 }
 @keyframes sortie { to { opacity: 0; } }
 @keyframes entree { from { opacity: 0; transform: translateY(.5rem); } }
+@keyframes pouls { 50% { box-shadow: 0 0 0 2px var(--accent), 0 0 4px var(--accent); } }

@@ -1,125 +1,56 @@
 ---
 name: Musée 2046
-description: A classic museum, played straight: white walls, ink, bronze and gold hairlines, dated object records.
+description: A night museum in the colours of the Nuit de l'Info 2026 subject: night-blue sky, moon yellow, a time-travel band from 2006 to 2046, dated object records on a glowing timeline.
 colors:
-  wall-white: "#ffffff"
-  stone-panel: "#f5f5f2"
-  ink: "#1c1b19"
-  caption-grey: "#57534a"
-  bronze: "#7a5512"
-  stone-hover: "#ecebe6"
-  gold-hairline: "#b8963e"
-  rule-grey: "#d9d7d0"
-  field-edge: "#6f6a5f"
-  status-real: "#1d6b35"
-  status-projection: "#8a5300"
-  status-fiction: "#6b2fa3"
-  focus-ember: "#b4470f"
+  night: "#0b1535"
+  sky-top: "#17296e"
+  panel: "#121f4a"
+  text: "#f4f1e8"
+  caption: "#b9c1de"
+  moon-yellow: "#ffd45c"
+  field-edge: "#8a95c4"
+  status-real: "#6fe3a1"
+  status-projection: "#ffa86b"
+  status-fiction: "#cdb2ff"
+  focus: "#5ce1ff"
 typography:
-  display:
-    fontFamily: "Iowan Old Style, Palatino Linotype, Book Antiqua, Palatino, Georgia, Noto Serif, serif"
-    fontSize: "clamp(2.1rem, 1.3rem + 3.2vw, 3.4rem)"
-    fontWeight: 500
-    lineHeight: 1.1
-    letterSpacing: "-0.015em"
-  heading:
-    fontFamily: "Iowan Old Style, Palatino Linotype, Book Antiqua, Palatino, Georgia, Noto Serif, serif"
-    fontSize: "1.6rem"
-    fontWeight: 500
-    lineHeight: 1.25
-  year:
-    fontFamily: "Iowan Old Style, Palatino Linotype, Book Antiqua, Palatino, Georgia, Noto Serif, serif"
-    fontSize: "2.1rem"
-    fontWeight: 500
-    lineHeight: 1
-  body:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 400
-    lineHeight: 1.65
-  label:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, sans-serif"
-    fontSize: "0.78rem"
-    fontWeight: 600
-    letterSpacing: "0.08em"
-rounded:
-  control: "2px"
-  none: "0px"
-spacing:
-  xs: "0.5rem"
-  sm: "1rem"
-  md: "1.5rem"
-  lg: "2.75rem"
-  date-column: "7.5rem"
-components:
-  button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.wall-white}"
-    rounded: "{rounded.control}"
-    padding: "0.45rem 1.6rem"
-    height: "56px"
-  button-primary-hover:
-    backgroundColor: "{colors.bronze}"
-  button-secondary:
-    backgroundColor: "{colors.wall-white}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "0.45rem 0.9rem"
-    height: "44px"
-  button-secondary-hover:
-    backgroundColor: "{colors.stone-hover}"
-  input-question:
-    backgroundColor: "{colors.wall-white}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "0.6rem 0.9rem"
-    height: "56px"
-  notice-panel:
-    backgroundColor: "{colors.stone-panel}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "1.25rem 1.5rem"
+  display: "Iowan Old Style, Palatino Linotype, Georgia, serif · clamp(2.1rem, 1.3rem + 3.2vw, 3.5rem) · 500"
+  brand: "system sans · 800 · uppercase · 0.1em tracking"
+  body: "system-ui sans · 1.0625rem / 1.65"
+  label: "system sans · 0.78rem · 700 · uppercase · 0.08em"
 ---
 
 # Design System: Musée 2046
 
 ## Overview
-A classic museum, played straight, at the finish level of the Louvre's website: white walls, black ink, one bronze accent, and gold used only as a hairline. Visitors walk a timeline of dated object records (cartels): the year sits in its own column, the title reads in serif, the status mark sits under the title. Legibility comes first: the reading column is a calm sans at a real measure, and nothing performs behind the text. Light theme by use scene: visitors read on phones in daylight, in classrooms and in the museum.
+The museum of Humanity's achievements, open at night. It takes its palette from the Nuit de l'Info 2026 subject: a night-blue sky that fades down the page, a moon-yellow accent, a few CSS stars and, on wide screens, the moon from the subject's poster. The national subject's story (a trip to 2046 and back to 2026) is told by the **time-travel band** on the home page: 2006 → 2026 (real, green) → 2046 (projection then fiction), with a pulsing "Today" marker on 2026.
+
+Legibility comes first: warm white text on night blue (15:1), captions at 9:1, a reading column of 68ch, and the décor sits behind the page, fading out before the content starts.
 
 ## Colors
-Restrained strategy: neutrals plus one accent.
-- **Wall white** is the page; **stone panel** carries framed notices (the museum's answer, the verdict, the simulator, the mode choice).
-- **Ink** for all text and the primary button; **caption grey** for intros, captions and metadata (7:1 on white).
-- **Bronze** is the only accent: links, room numbers, the current-page underline, slider thumbs.
-- **Gold hairline** is decoration only (header rule, top rule of lists and timelines, quotation rule); it never carries text.
-- **Status colours** (real green, projection amber, fiction violet) always travel with a shape and a word.
-- High-contrast mode swaps every role: black ground, white text, yellow accent, cyan focus.
+- **Night** is the page and **sky top** its gradient; **panel** carries framed notices (answer, verdict, simulator, mode).
+- **Moon yellow** is the single accent: links, dates, the primary button (night text on yellow), the current page, the kicker label.
+- **Status colours** (real green, projection orange, fiction violet) always travel with a shape and a word: circle, triangle, diamond.
+- **High-contrast mode** keeps the identity (deep night blue #050a1f, the moon) but removes the stars and the gradient: pure white text (19:1), bright yellow accent, sharper edges, cyan focus. Never pure black.
 
 ## Typography
-System fonts only, nothing downloaded. Serif (Iowan Old Style → Palatino → Georgia) for titles, years, room numbers and slider values; system sans for reading and controls. Arabic and Hassaniya switch to Naskh serif and Arabic sans stacks, with no letter-spacing and a taller line height (1.85). Display titles balance their lines; body paragraphs stop at 68ch.
-
-## Layout
-One centred column of 50rem. Timelines and room lists share one grid: a 7.5rem date column, then the record. Below 40rem the date moves above the record. More space above a heading (2.75rem) than below it (0.75rem). Logical properties throughout, so the layout mirrors itself in right-to-left languages.
-
-## Elevation & Depth
-Flat. No shadows on content. Depth comes from hairlines and the stone panel tint; a highlighted record (the answer, the step being read aloud) gets a white panel and a bronze outline.
-
-## Shapes
-Square: controls have a 2px radius, panels none. Status marks are geometry drawn in CSS: circle (real), triangle (projection), diamond (fiction). Icons are authored SVG in the text colour.
+System fonts only, nothing downloaded. Serif for titles, years and values; system sans for reading and controls; heavy uppercase sans for the brand next to the crescent. Arabic and Hassaniya switch to Naskh and Arabic sans stacks, without letter-spacing and with a taller line height.
 
 ## Components
-- **Header**: white band, museum name in serif capitals with wide tracking, navigation as plain text links with a bronze underline on the current page, quiet square settings controls, gold rule below.
-- **Question**: serif label, white field with a 5:1 edge, black "Demander" button; suggestions as a vertical list of underlined links; a live "Réponse probable" line under the field.
-- **Room plan**: ruled list, bronze room number in the date column ("Salle 1", or the game period), serif title, grey summary, step count.
-- **Cartel (timeline step)**: serif year in the date column; serif title; status mark; reading text; "Obstacles et technologies" disclosure; sources and links as captions; listen button with the speaker icon.
-- **Notice panel**: stone panel with a hairline; the museum's answer uses a bronze edge, the verdict a 2px edge in the verdict colour.
-- **Simulator**: notice panel holding a grid of labelled range sliders with serif output values.
+- **Header**: crescent + MUSÉE 2046, network status, text navigation (current page in yellow, underlined), settings controls, a thin yellow rule.
+- **Kicker**: a yellow, slightly tilted label "Musée des réussites de l'Humanité · 2006 – 2046", like the labels on the subject's poster.
+- **Time-travel band**: decorative (`aria-hidden`), mirrored in right-to-left languages.
+- **Timeline (frise)**: year column in yellow serif, a vertical line, one status shape per step. Years still to come (projection, fiction) are drawn in outline: "your memories of the future are fading".
+- **Proof figures**: three yellow serif figures under the title (< 1 ms per answer, 0 bytes sent, 100 % offline).
+- **Question prompt**: one rounded bar (prompt sign ›, field, yellow button) that glows when focused: the "prompt of an obscure AI" from the national subject.
+- **Example questions**: pill buttons with a thin yellow edge.
+- **Room cards**: rounded cards with a yellow top edge that lights up on hover, and a mini-timeline of the room's steps (one status shape per step, first year → 2046).
+- **Settings bar**: one discreet pill holding language, reading level, text size and contrast.
+- **Footer**: the challenge (Nuit de l'Info 2026 · Frugal AI Challenge, FST Nouakchott) and the privacy promise.
+- **Notices**: panel with 6px corners; the museum's answer has a yellow edge and a soft glow.
 
-## Do's and Don'ts
-- Do keep the reading column calm and in the sans; let the serif carry titles, dates and numbers.
-- Do mark every status with shape and word as well as colour.
-- Do use gold only for hairlines.
-- Don't add shadows, rounded cards or card grids; records are rows on a ruled wall.
-- Don't use emoji or glyphs as icons; draw them in SVG.
-- Don't put a label above a heading; status and dates live beside or below the title.
-- Don't download fonts or images: the museum must stay under 60 KB gzip.
+## Frugality rules
+- Décor is gradients and pseudo-elements only: 0 images, 0 fonts, 0 extra requests.
+- The moon is drawn only on screens ≥ 76rem, where it never sits behind text.
+- One animation (the "Today" pulse) and page transitions, both off under `prefers-reduced-motion`.
+- The museum must stay under 60 KB gzip (`node tools/budget.js`).
