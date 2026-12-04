@@ -57,11 +57,29 @@
     }
   }
 
+  // ?q=… : une autre application (le bouton « Le Conservateur » du musée 3D, par exemple) ouvre le musée
+  // avec une question déjà posée, ex. index.html?mode=jeu&q=Le%20t%C3%A9lescope%20Kepler.
+  // La question est posée une seule fois, puis retirée de l'adresse : recharger la page ne la repose pas.
+  // Appelée avant le premier rendu : la question part toujours de l'accueil (sa réponse s'y affiche si le musée ne sait pas).
+  function lireQuestionDeLAdresse() {
+    const params = new URLSearchParams(location.search), q = (params.get('q') || '').trim().slice(0, 300);
+    if (!q) return '';
+    params.delete('q');
+    const reste = params.toString();
+    try { history.replaceState(null, '', location.pathname + (reste ? '?' + reste : '') + '#/'); } catch (e) { location.hash = '#/'; }
+    return q;
+  }
+  function poserQuestion(q) {
+    if (!q) return;
+    $('#q').value = q;
+    ui.demander(q);
+  }
+
   initReglages();
   initEvenements();
   initHorsLigne();
   // En mode « Musée + jeu », l'extension se charge avant le premier rendu (fichiers locaux : quelques millisecondes).
   // Si elle manque (hors ligne avant toute visite du mode jeu), le musée seul s'affiche quand même.
   const pret = etat.mode === 'jeu' ? ui.chargerExtensionJeu().catch(() => { etat.mode = 'seul'; }) : Promise.resolve();
-  pret.then(() => { ui.appliquerReglages(); ui.rendre(); });
+  pret.then(() => { const q = lireQuestionDeLAdresse(); ui.appliquerReglages(); ui.rendre(); poserQuestion(q); });
 })();

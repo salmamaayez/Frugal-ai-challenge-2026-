@@ -2,7 +2,7 @@
    - Fichiers de l'app : mis en cache à l'installation, servis depuis le cache puis rafraîchis en arrière-plan.
    - Extension « jeu » : PAS pré-téléchargée (le musée seul n'en a pas besoin) ; mise en cache au premier passage en mode jeu.
    Changer VERSION à chaque déploiement qui modifie la liste des fichiers. */
-var VERSION = 'musee2046-v15';
+var VERSION = 'musee2046-v16';
 var FICHIERS = [
   './',
   'index.html',

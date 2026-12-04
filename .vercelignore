@@ -1,0 +1,6 @@
+# Le site en ligne ne contient que l'application (index.html, css/, js/, data/, sw.js, manifest, icône).
+README.md
+docs/
+tools/
+.gitattributes
+.gitignore

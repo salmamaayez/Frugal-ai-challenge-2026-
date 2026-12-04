@@ -1,0 +1,11 @@
+# Notes de travail de l'équipe : gardées en local, pas publiées.
+docs/PLAN.md
+docs/SCRIPT-VIDEO.md
+docs/BROUILLON-HASSANIYA.md
+DESIGN.md
+PRODUCT.md
+.impeccable/
+
+# Outils locaux
+.vercel/
+node_modules/

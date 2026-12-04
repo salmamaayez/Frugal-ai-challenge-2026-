@@ -2,10 +2,9 @@
 
 Nuit de l'Info 2026 · Frugal AI Challenge (FST, Université de Nouakchott).
 
-Musée 2046 est un musée de l'innovation qui répond aux questions des visiteurs en remontant le temps : d'un 2046 imaginé, par des projections, jusqu'aux vraies découvertes d'avant 2026, chacune avec sa source. Il fonctionne **entièrement sur l'appareil, sans Internet, même la première fois**, et le musée pèse **48,7 Ko compressés**.
+Musée 2046 est un musée de l'innovation qui répond aux questions des visiteurs en remontant le temps : d'un 2046 imaginé, par des projections, jusqu'aux vraies découvertes d'avant 2026, chacune avec sa source. Il fonctionne **entièrement sur l'appareil, sans Internet, même la première fois**, et le musée pèse **49,5 Ko compressés**.
 
 - Fiche technique : [docs/FICHE-TECHNIQUE.md](docs/FICHE-TECHNIQUE.md)
-- Script de la vidéo de démonstration : [docs/SCRIPT-VIDEO.md](docs/SCRIPT-VIDEO.md)
 
 ## Le problème
 
@@ -17,7 +16,7 @@ Les assistants d'IA actuels demandent une connexion, un compte et des serveurs l
 - **Il refuse d'inventer.** Hors de ses salles, il répond « Pas encore dans notre musée » et propose des salles proches.
 - **Sans modèle lourd.** Recherche TF-IDF sur des morceaux de mots (quelques Ko, environ 0,05 ms par question), analyse par règles explicites, voix de synthèse du système.
 - **Accessible.** Version enfant ou adulte, texte agrandissable, contraste élevé, lecture à voix haute, clavier, arabe de droite à gauche.
-- **Hassaniya : en préparation.** L'interface le propose déjà, mais ses textes doivent être écrits par un locuteur de l'équipe, jamais par traduction automatique. En attendant, l'app affiche l'arabe. Un brouillon à relire se trouve dans [docs/BROUILLON-HASSANIYA.md](docs/BROUILLON-HASSANIYA.md).
+- **Hassaniya : en préparation.** L'interface le propose déjà, mais ses textes doivent être écrits par un locuteur de l'équipe, jamais par traduction automatique. En attendant, l'app affiche l'arabe.
 
 ## Intégration à l'application du défi national
 
@@ -40,6 +39,29 @@ Pour mettre à jour les salles du jeu : page **Le jeu** → importer les fichier
 
 Le musée fonctionne aussi seul (mode **Musée seul**, par défaut) : il ne télécharge alors rien du jeu.
 
+### Ouvrir le musée depuis le jeu (bouton « Le Conservateur »)
+
+Le musée peut s'ouvrir avec une question déjà posée : `index.html?mode=jeu&q=Base%20lunaire%20permanente` ouvre directement l'analyse de cet item ; une question sur un sujet du musée ouvre la bonne salle ; un sujet inconnu affiche « Pas encore dans notre musée ». La question est retirée de l'adresse après usage : recharger ne la repose pas. Paramètres combinables : `q`, `mode` (`seul` ou `jeu`), `lang` (`fr`, `en`, `ar`, `has`).
+
+Côté jeu, il suffit de copier ce dossier dans le site (par exemple sous `musee2046/`) et de brancher le bouton existant :
+
+```html
+<dialog id="conservateur" style="width:min(56rem,95vw);height:90vh;padding:0;border:0;border-radius:14px;background:#0b1535">
+  <button onclick="this.parentElement.close()" style="position:absolute;top:.5rem;right:.5rem">Fermer</button>
+  <iframe id="cadre-conservateur" title="Le Conservateur" style="width:100%;height:100%;border:0"></iframe>
+</dialog>
+<script>
+  // sujet : la salle ou l'objet regardé par le visiteur, ex. « Base lunaire permanente »
+  function ouvrirConservateur(sujet) {
+    const url = 'musee2046/index.html?mode=jeu' + (sujet ? '&q=' + encodeURIComponent(sujet) : '');
+    document.getElementById('cadre-conservateur').src = url;
+    document.getElementById('conservateur').showModal();
+  }
+</script>
+```
+
+Même adresse que le jeu, donc pas de blocage entre les deux applications, et le mode hors ligne du musée reste actif.
+
 ## Installation et exécution
 
 Aucune installation, aucune compilation. Trois façons d'ouvrir l'app :
@@ -58,7 +80,7 @@ Liens utiles : `index.html?lang=ar` (ou `fr`, `en`, `has`) pour la langue, `inde
 |---|---|
 | Utiliser l'app | Un navigateur récent (Chrome, Edge, Firefox, Safari). **Aucune bibliothèque, aucun framework, aucun paquet npm.** |
 | Servir l'app (optionnel) | Python 3 (`http.server`) ou n'importe quel serveur de fichiers statiques. |
-| Lancer les tests de l'équipe | Node.js 18 ou plus récent (testé avec Node 26), sans paquet à installer. |
+| Lancer les tests de l'équipe | Node.js 18 ou plus récent (testé avec Node 24), sans paquet à installer. |
 
 ## Tester le fonctionnement hors connexion
 
@@ -95,7 +117,5 @@ js/ui/                                            noyau (routeur), audioguide, p
 js/app.js                                         démarrage
 Extension jeu (chargée à la demande) : js/textes-jeu.js, data/briques.js, data/jeu.js, js/analyse.js, js/ui/jeu.js
 tools/                                            tests, budget, importeur du jeu (tools/jeu/*.json)
-docs/                                             plan de l'équipe, fiche technique, script vidéo
+docs/FICHE-TECHNIQUE.md                           fiche technique (architecture, frugalité, mesures, limites)
 ```
-
-Pour l'équipe : règles de contenu, architecture détaillée et limites connues dans [docs/PLAN.md](docs/PLAN.md) ; système visuel dans [DESIGN.md](DESIGN.md).

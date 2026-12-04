@@ -34,7 +34,7 @@ Item du jeu → lecture de la description → briques technologiques → chemin 
 |---|---|
 | TF-IDF au lieu d'un modèle de langage | 0 octet de modèle ; moins de 0,05 ms par question |
 | Contenu écrit et sourcé par l'équipe | pas d'invention ; « je ne sais pas » sous le seuil |
-| Budget vérifié par `tools/budget.js` | musée **48,7 Ko gzip** (budget 60) ; extension jeu **24,8 Ko gzip** (budget 30) |
+| Budget vérifié par `tools/budget.js` | musée **49,5 Ko gzip** (budget 60) ; extension jeu **24,8 Ko gzip** (budget 30) |
 | Extension jeu chargée à la demande | le mode « Musée seul » ne télécharge rien du jeu |
 | Service Worker « cache d'abord » | après la première visite, 0 octet de réseau |
 | Ni serveur, ni compte, ni traceur | aucune donnée ne quitte l'appareil |
