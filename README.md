@@ -2,7 +2,7 @@
 
 Nuit de l'Info 2026 · Frugal AI Challenge (FST, Université de Nouakchott).
 
-Musée 2046 est un musée de l'innovation qui répond aux questions des visiteurs en remontant le temps : d'un 2046 imaginé, par des projections, jusqu'aux vraies découvertes d'avant 2026, chacune avec sa source. Il fonctionne **entièrement sur l'appareil, sans Internet, même la première fois**, et le musée pèse **46,7 Ko compressés**.
+Musée 2046 est un musée de l'innovation qui répond aux questions des visiteurs en remontant le temps : d'un 2046 imaginé, par des projections, jusqu'aux vraies découvertes d'avant 2026, chacune avec sa source. Il fonctionne **entièrement sur l'appareil, sans Internet, même la première fois**, et le musée pèse **48,7 Ko compressés**.
 
 - Fiche technique : [docs/FICHE-TECHNIQUE.md](docs/FICHE-TECHNIQUE.md)
 - Script de la vidéo de démonstration : [docs/SCRIPT-VIDEO.md](docs/SCRIPT-VIDEO.md)
@@ -21,9 +21,18 @@ Les assistants d'IA actuels demandent une connexion, un compte et des serveurs l
 
 ## Intégration à l'application du défi national
 
-L'application de l'autre équipe est le jeu **Museum of Humanity** : des salles par décennie, quatre items par salle. Le musée s'y relie en mode **Musée + jeu** :
+L'application de l'autre équipe est le jeu **Museum of Humanity** : un musée à visiter, en quatre salons de 2006 à 2046, avec quatre items par salon. Musée 2046 ne joue pas le même rôle dans tous les salons :
 
-1. Le jeu fournit un fichier JSON par salle (`2027_2036.json` : une liste de `{ nom, date_creation, description }`).
+| Salons du jeu | Époque | Rôle de Musée 2046 |
+|---|---|---|
+| 2006 → 2026 (deux salons) | **Passé** : les items ont déjà existé | Répondre aux questions des visiteurs par des **faits réels sourcés**, quand le musée les connaît (IA, langues, téléphones…). Sinon, il répond « Pas encore dans notre musée » : il **refuse d'inventer** l'histoire d'un objet réel. |
+| 2027 – 2036 et 2037 – 2046 | **Futur** : les items sont imaginés | **Analyser chaque item** : est-il plausible, et par quel chemin y arriver depuis 2026 ? |
+
+Pourquoi ce partage : l'analyse répond à la question « cette invention du futur est-elle plausible ? ». Elle n'a pas de sens pour un objet qui existe déjà, comme le télescope Kepler (2009) : on ne prédit pas le passé. Pour le passé, la seule réponse honnête est un fait sourcé.
+
+Pour les salons du futur, le musée se relie au jeu en mode **Musée + jeu** :
+
+1. Le jeu fournit un fichier JSON par salon (`2027_2036.json` : une liste de `{ nom, date_creation, description }`).
 2. Le musée lit chaque description, reconnaît les technologies nécessaires, remonte à leurs vraies origines sourcées, reconstruit le chemin 2026 → item → 2046 → années 2050 et 2060, et donne un avis (**plausible**, **ambitieux** ou **très spéculatif**) avec l'année où l'item devient plausible.
 3. Un simulateur **« Et si… ? »** recalcule l'avis quand on change l'année, le rythme du progrès ou la maturité d'une technologie.
 

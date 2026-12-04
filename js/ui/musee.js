@@ -12,7 +12,7 @@
       (jeu ? `<button type="button" data-action="exemple" lang="fr">${esc(jeu.salles[jeu.salles.length - 1].items[0].nom)}</button>` : '');
     return `<div class="hero">
         <p class="surtitre">${T('sousTitre')}</p>
-        <h1>${T('titre')}</h1>
+        <h1>${T('accroche')}</h1>
         <p class="intro">${T('intro')}</p>
         <ul class="preuves">${t('preuves').map(([v, l]) => `<li><strong>${esc(v)}</strong> ${esc(l)}</li>`).join('')}</ul>
       </div>
@@ -49,7 +49,7 @@
   const miniFrise = etapes => {
     const e = etapes.slice().sort((a, b) => a.annee - b.annee);
     return `<span class="mini-frise" aria-hidden="true"><span class="mini-annee">${e[0].annee}</span>
-      <span class="mini-points">${e.map(x => `<i class="mini-${x.statut}"></i>`).join('')}</span>
+      <span class="mini-points">${e.map((x, i) => `<i class="mini-${x.statut}" style="--i:${i}"></i>`).join('')}</span>
       <span class="mini-annee">${e[e.length - 1].annee}</span></span>`;
   };
   const carteSalle = s => {
@@ -100,6 +100,36 @@
       ? `<p>${T('pasEncoreTexte')}</p><ul>${proches.map(s => `<li>${lienSalle(s)}</li>`).join('')}</ul>`
       : `<p>${T('aucuneProche')}</p>`);
     ui.annoncer(t('pasEncore'));
+  }
+
+  // Le « prompt » tape tout seul les questions d'exemple, tant que personne n'écrit.
+  // Chaque exemple est tapé une seule fois, puis tout s'arrête (0 % de processeur ensuite) ; rien si l'utilisateur réduit les animations.
+  let minuterieInvite = 0;
+  function animerInvite() {
+    clearTimeout(minuterieInvite);
+    const champ = $('#q');
+    if (!champ || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const phrases = D.salles.map(s => tr(s.exemple)), repos = t('questionAide');
+    let p = 0, n = 0, efface = false;
+    const pas = () => {
+      if (!champ.isConnected) return;                       // on a quitté l'accueil : on s'arrête
+      if (document.activeElement === champ || champ.value) { // l'utilisateur écrit : texte d'aide normal
+        champ.placeholder = repos; n = 0; efface = false;
+        minuterieInvite = setTimeout(pas, 800); return;
+      }
+      const phrase = phrases[p];
+      n += efface ? -2 : 1;
+      champ.placeholder = phrase.slice(0, Math.max(n, 0)) + '▍';
+      let delai = efface ? 18 : 55;
+      if (!efface && n >= phrase.length) { efface = true; delai = 2400; }
+      else if (efface && n <= 0) {
+        efface = false; n = 0; p++;
+        if (p >= phrases.length) { champ.placeholder = repos; return; }   // tous les exemples tapés : fin
+        delai = 500;
+      }
+      minuterieInvite = setTimeout(pas, delai);
+    };
+    minuterieInvite = setTimeout(pas, 1800);
   }
 
   // Aperçu pendant la frappe : la même recherche (≈ 0,1 ms), sans l'enregistrer. Pas annoncé à chaque touche (trop bavard).
@@ -183,7 +213,7 @@
   /* ---------------- Inscription auprès du noyau ---------------- */
   ui.demander = demander;
   ui.choixMode = choixMode;
-  ui.route('', vueAccueil);
+  ui.route('', vueAccueil, animerInvite);
   ui.route('salle', vueSalle);
   // Page « Le jeu » tant que l'extension n'est pas chargée (mode « Musée seul ») : elle propose de l'activer.
   ui.route('jeu', () => `<h1>${T('jeuTitre')}</h1><p class="intro">${T('jeuIntro')}</p><p>${T('jeuDesactive')}</p>${choixMode()}`);

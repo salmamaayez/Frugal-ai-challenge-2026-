@@ -52,5 +52,5 @@ System fonts only, nothing downloaded. Serif for titles, years and values; syste
 ## Frugality rules
 - Décor is gradients and pseudo-elements only: 0 images, 0 fonts, 0 extra requests.
 - The moon is drawn only on screens ≥ 76rem, where it never sits behind text.
-- One animation (the "Today" pulse) and page transitions, both off under `prefers-reduced-motion`.
+- Motion, all off under `prefers-reduced-motion`, and only on opacity and transform (composited by the GPU, no relayout) except the one small "Today" marker: staggered hero entrance, the kicker landing like a stamp, a light sweep across the title, the time band drawing itself from 2006 to 2046 while "Today" travels to 2026, twinkling stars, a shooting star, a floating moon, the prompt typing the example questions, room cards and their mini-timelines lighting up, a time-jump zoom between pages, the answer panel lighting up, timeline steps revealed while scrolling (scroll-driven animations where supported).
 - The museum must stay under 60 KB gzip (`node tools/budget.js`).

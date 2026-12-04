@@ -192,9 +192,9 @@ p, li, dd { max-width: 68ch; }
 .voyage-annees .ici { color: var(--accent); font-weight: 700; }
 
 /* Les trois preuves de frugalité, sous le titre */
-.preuves { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding: 0; margin: 1.5rem 0 0; list-style: none; color: var(--doux); font-size: .95rem; }
-.preuves li { display: flex; align-items: baseline; gap: .45rem; }
-.preuves strong { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.preuves { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1rem 2rem; padding: 0; margin: 1.75rem 0 0; list-style: none; color: var(--doux); font-size: .9rem; line-height: 1.35; }
+.preuves li { display: flex; flex-direction: column; gap: .2rem; padding-inline-start: .9rem; border-inline-start: 2px solid var(--or); }
+.preuves strong { font-family: var(--serif); font-size: 1.85rem; line-height: 1; font-weight: 500; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 
 /* ---------- Question : le « prompt » de la machine à remonter le temps ---------- */
 .question { margin: 2.5rem 0 .5rem; }
@@ -387,7 +387,6 @@ dl.fiche dd { margin: 0; overflow-wrap: anywhere; }
   .reglages { margin-inline-start: 0; width: 100%; flex-wrap: nowrap; justify-content: space-between; }
   .reglages select { min-width: 0; width: 6.5rem; flex: 1 1 auto; padding-inline: .6rem .2rem; }
   .reglages button { min-width: 40px; padding-inline: .5rem; }
-  .preuves { gap: .25rem 1.25rem; }
   .question button { padding-inline: 1rem; }
   .etape, .etape.trouvee, .etape.en-lecture { grid-template-columns: minmax(0, 1fr); padding-inline: 1.9rem .75rem; margin-inline: 0; }
   .etape::before, .etape.trouvee::before { inset-inline-start: .7rem; }
@@ -397,15 +396,92 @@ dl.fiche dd { margin: 0; overflow-wrap: anywhere; }
   .voyage-annees .ici { font-size: .8rem; }
 }
 
-/* ---------- Mouvement : discret, et coupé si l'utilisateur réduit les animations ---------- */
+/* ---------- Mouvement ----------
+   Frugal : on n'anime que l'opacité et la position (calcul fait par la carte graphique, sans recalcul de la page),
+   un seul élément à la fois, rien d'infini : tout s'arrête au bout d'environ 30 s (0 % de processeur ensuite),
+   et rien du tout si l'utilisateur demande moins d'animations. */
+.hero { position: relative; --incline: -1.5deg; }
+[dir="rtl"] .hero { --incline: 1.5deg; }
+.surtitre, [dir="rtl"] .surtitre { transform: rotate(var(--incline)); }
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  ::view-transition-old(root) { animation: 140ms cubic-bezier(.4, 0, 1, 1) both sortie; }
-  ::view-transition-new(root) { animation: 260ms cubic-bezier(.16, 1, .3, 1) both entree; }
-  .verdict { transition: color .25s, border-color .25s; }
-  .voyage-ici { animation: pouls 2.4s ease-in-out infinite; }
+
+  /* Passage d'une page à l'autre : un petit saut dans le temps (zoom + fondu) */
+  ::view-transition-old(root) { animation: 200ms cubic-bezier(.4, 0, 1, 1) both sortie; }
+  ::view-transition-new(root) { animation: 380ms cubic-bezier(.16, 1, .3, 1) both entree; }
+
+  /* Accueil : entrée en cascade */
+  .hero > *, .voyage, .question, .exemples { animation: monte .8s cubic-bezier(.16, 1, .3, 1) both; }
+  .hero .surtitre { animation: tampon .6s cubic-bezier(.2, 1.4, .4, 1) .05s both; }
+  .hero h1 { animation-delay: .15s; }
+  .hero .intro { animation-delay: .28s; }
+  .hero .preuves { animation-delay: .4s; }
+  .voyage { animation-delay: .5s; }
+  .question { animation-delay: .65s; }
+  .exemples { animation-delay: .75s; }
+
+  /* Un reflet de lumière traverse le titre, de temps en temps */
+  html:not(.contraste) .hero h1 {
+    background: linear-gradient(100deg, transparent 40%, #ffe9a8 50%, transparent 60%) 120% 0 / 250% 100% no-repeat, linear-gradient(var(--texte), var(--texte));
+    -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+    animation: monte .8s cubic-bezier(.16, 1, .3, 1) .15s both, reflet 7s ease-in-out 1.6s 2;
+  }
+
+  /* Le voyage dans le temps : la barre se trace de 2006 à 2046, puis « Aujourd'hui » rejoint 2026 */
+  .voyage-barre { animation: trace 1.3s cubic-bezier(.65, 0, .35, 1) .6s both; }
+  .voyage-ici { animation: voyage 1.5s cubic-bezier(.65, 0, .35, 1) .9s both; }
+  .voyage-ici::after {                     /* « vous êtes ici » : un anneau sonar (taille + opacité seulement) */
+    content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid var(--accent);
+    opacity: 0; will-change: transform, opacity; animation: sonar 2.4s ease-out 2.4s 8;
+  }
+  .voyage-statuts .badge, .voyage-annees span { animation: monte .6s cubic-bezier(.16, 1, .3, 1) both; }
+  .voyage-statuts .badge:nth-child(1), .voyage-annees span:nth-child(1) { animation-delay: .7s; }
+  .voyage-statuts .badge:nth-child(2) { animation-delay: 1.2s; }
+  .voyage-statuts .badge:nth-child(3), .voyage-annees span:nth-child(3) { animation-delay: 1.7s; }
+  .voyage-annees .ici { animation-delay: 2.3s; }
+
+  /* Le ciel vit : les étoiles scintillent, une étoile filante passe, la lune respire */
+  body::before { will-change: opacity; animation: scintille 5s ease-in-out 6 alternate; }
+  body::after { will-change: transform; animation: lune 6s ease-in-out 4 alternate; }
+  .hero::before {
+    content: ""; position: absolute; z-index: -1; top: -1.5rem; inset-inline-end: 8%;
+    width: 8rem; height: 2px; border-radius: 2px; pointer-events: none;
+    background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0));
+    opacity: 0; will-change: transform, opacity; animation: filante 9s ease-in 3s 3;
+  }
+  .contraste .hero::before { content: none; }
+
+  /* Cartes des salles : la mini-frise s'allume repère par repère */
+  .salles li { animation: monte .7s cubic-bezier(.16, 1, .3, 1) .2s both; }
+  .salles li + li { animation-delay: .32s; }
+  .mini-points i { animation: pop .35s cubic-bezier(.2, 1.6, .4, 1) both; animation-delay: calc(.9s + var(--i, 0) * 90ms); }
   .salles a:hover { transform: translateY(-3px); }
+
+  /* Salle : la réponse du musée s'illumine, les étapes apparaissent pendant le défilement */
+  .reponse-musee { animation: illumine 1.1s cubic-bezier(.16, 1, .3, 1) .1s both; }
+  .verdict { transition: color .25s, border-color .25s; }
+  @supports (animation-timeline: view()) {
+    .frise > li { animation: monte linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
 }
-@keyframes sortie { to { opacity: 0; } }
-@keyframes entree { from { opacity: 0; transform: translateY(.5rem); } }
-@keyframes pouls { 50% { box-shadow: 0 0 0 2px var(--accent), 0 0 4px var(--accent); } }
+@keyframes sortie { to { opacity: 0; transform: scale(1.03); } }
+@keyframes entree { from { opacity: 0; transform: scale(.97); } }
+@keyframes monte { from { opacity: 0; transform: translateY(1rem); } }
+@keyframes tampon { from { opacity: 0; transform: rotate(var(--incline)) scale(1.6); } 60% { opacity: 1; } }
+@keyframes reflet { 0%, 70% { background-position: 120% 0; } 100% { background-position: -20% 0; } }
+@keyframes trace { from { clip-path: inset(-1rem 100% -1rem -1rem); } to { clip-path: inset(-1rem -1rem -1rem -1rem); } }
+@keyframes voyage { from { left: 0; } to { left: 50%; } }
+@keyframes sonar { from { opacity: .9; transform: scale(.7); } to { opacity: 0; transform: scale(2.2); } }
+@keyframes scintille { from { opacity: .35; } to { opacity: .7; } }
+@keyframes lune { to { transform: translateY(-.6rem); } }
+@keyframes filante {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-20deg); }
+  2% { opacity: 1; }
+  10% { opacity: 0; transform: translate(-26rem, 9.5rem) rotate(-20deg); }
+  100% { opacity: 0; transform: translate(-26rem, 9.5rem) rotate(-20deg); }
+}
+@keyframes pop { from { opacity: 0; transform: scale(0); } }
+@keyframes illumine {
+  from { opacity: 0; transform: translateY(.75rem); box-shadow: 0 0 0 1px var(--accent), 0 0 90px rgba(255, 212, 92, .45); }
+}
