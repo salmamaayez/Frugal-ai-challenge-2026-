@@ -1,0 +1,14 @@
+{
+  "name": "Une IA accessible à tous, même sans Internet",
+  "short_name": "Musée 2046",
+  "description": "Musée de l'innovation : comment l'IA est devenue accessible à tous, même hors ligne.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "fr",
+  "icons": [
+    { "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

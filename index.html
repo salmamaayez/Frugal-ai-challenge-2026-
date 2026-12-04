@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une IA accessible à tous, même sans Internet</title>
+<meta name="description" content="Musée 2046 : remonter le temps pour comprendre comment l'IA est devenue accessible à tous, même sans Internet. Fonctionne hors ligne, sans compte, sans serveur.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="passer" href="#contenu" data-t="passer">Aller au contenu</a>
+
+<header class="entete">
+  <a href="#/" class="marque"><span data-t="titreCourt">Musée 2046</span></a>
+  <span id="reseau" class="reseau" role="status"></span>
+  <nav class="nav" aria-label="Menu" data-t-label="menu">
+    <a href="#/" data-route="" data-t="navAccueil">Le musée</a>
+    <a href="#/jeu" data-route="jeu" data-t="navJeu" hidden>Le jeu</a>
+    <a href="#/mesures" data-route="mesures" data-t="navMesures">Mesures</a>
+    <a href="#/a-propos" data-route="a-propos" data-t="navAPropos">À propos</a>
+  </nav>
+  <div class="reglages">
+    <label for="choix-langue" class="vh" data-t="langue">Langue</label>
+    <select id="choix-langue"></select>
+    <div class="groupe" role="group" aria-labelledby="lbl-niveau">
+      <span id="lbl-niveau" class="vh" data-t="niveau">Niveau de lecture</span>
+      <button type="button" data-niveau="enfant" data-t="enfant">Enfant</button>
+      <button type="button" data-niveau="adulte" data-t="adulte">Adulte</button>
+    </div>
+    <button type="button" id="btn-moins" data-t-label="texteMoins">A−</button>
+    <button type="button" id="btn-plus" data-t-label="textePlus">A+</button>
+    <button type="button" id="btn-contraste" aria-pressed="false" data-t-label="contraste"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle class="trait" cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z"/></svg></button>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1"></main>
+<div id="annonce" class="vh" aria-live="polite"></div>
+
+<noscript><p class="noscript">JavaScript est nécessaire pour la recherche. / JavaScript is required.</p></noscript>
+
+<!-- Scripts classiques (pas de modules) : l'app s'ouvre aussi par double-clic (file://). -->
+<script src="js/textes.js"></script>
+<script src="data/musee.js"></script>
+<script src="js/recherche.js"></script>
+<script src="js/frise.js"></script>
+<!-- Interface : un noyau (état, langues, routeur), puis une page par fichier, puis le démarrage.
+     L'extension « jeu » (textes-jeu, briques, jeu, analyse, ui/jeu) est chargée par le noyau, seulement en mode « Musée + jeu ». -->
+<script src="js/ui/noyau.js"></script>
+<script src="js/ui/audio.js"></script>
+<script src="js/ui/musee.js"></script>
+<script src="js/ui/infos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

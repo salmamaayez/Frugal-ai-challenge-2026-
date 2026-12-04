@@ -1,0 +1,3 @@
+# Fins de ligne Unix partout : fichiers identiques sur Windows, Linux et macOS (et budget de poids stable).
+* text=auto eol=lf
+*.png binary

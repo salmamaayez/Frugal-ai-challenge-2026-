@@ -1,0 +1,252 @@
+/* Musée 2046 — un musée classique : murs blancs, encre, bronze, filets d'or.
+   Polices système uniquement (0 octet de police) : serif pour les titres et les dates, sans-serif pour la lecture.
+   Propriétés logiques (inline-start…) : la mise en page se retourne seule en arabe (RTL). */
+
+:root {
+  --echelle: 1;
+  --fond: #ffffff;          /* murs blancs, comme les salles du Louvre */
+  --carte: #f5f5f2;         /* pierre grise des notices */
+  --texte: #1c1b19;         /* encre */
+  --doux: #57534a;          /* légendes : 7:1 sur le fond */
+  --accent: #7a5512;        /* bronze : liens et accents, 6:1 */
+  --accent-clair: #ecebe6;  /* survol : pierre un ton plus sombre */
+  --or: #b8963e;            /* filets décoratifs seulement, jamais du texte */
+  --bord: #d9d7d0;          /* filets */
+  --bord-fort: #6f6a5f;     /* bords des champs : 5:1 */
+  --reel: #1d6b35;
+  --projection: #8a5300;
+  --fiction: #6b2fa3;
+  --focus: #b4470f;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Noto Serif", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+[dir="rtl"] {
+  --serif: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "Times New Roman", serif;
+  --sans: "Noto Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro", sans-serif;
+}
+
+.contraste {
+  --fond: #000; --carte: #000; --texte: #fff; --doux: #fff;
+  --accent: #ffde59; --accent-clair: #222; --or: #ffde59; --bord: #fff; --bord-fort: #fff;
+  --reel: #7dff9b; --projection: #ffd166; --fiction: #e0b3ff; --focus: #00e5ff;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { font-size: calc(100% * var(--echelle)); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 1.0625rem/1.65 var(--sans);
+}
+[dir="rtl"] body { line-height: 1.85; }
+::selection { background: var(--accent-clair); color: var(--texte); }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+.contraste a { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.passer { position: absolute; inset-inline-start: .5rem; top: -4rem; z-index: 10; padding: .6rem 1rem; background: var(--texte); color: var(--fond); }
+.passer:focus { top: .5rem; }
+
+.ico { width: 1.15em; height: 1.15em; flex: none; fill: currentColor; }
+.ico .trait { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+
+/* ---------- En-tête : bandeau blanc, nom du musée, filet d'or ---------- */
+.entete {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem;
+  padding: .75rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--fond);
+  border-bottom: 1px solid var(--or);
+  view-transition-name: entete;
+}
+.marque {
+  font-family: var(--serif); font-size: 1.25rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--texte); text-decoration: none; display: inline-flex; align-items: center; gap: .5rem;
+}
+.nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.nav a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--texte); text-decoration: none; font-size: .95rem;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { border-bottom-color: var(--bord); }
+.nav a[aria-current="page"] { border-bottom-color: var(--accent); font-weight: 600; }
+.reglages { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-inline-start: auto; font-size: .9rem; }
+.groupe { display: inline-flex; }
+.groupe button + button { margin-inline-start: -1px; }
+.reseau { font-size: .85rem; color: var(--doux); display: inline-flex; align-items: center; gap: .4rem; }
+.reseau::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; }
+.reseau.on::before { background: var(--reel); }
+.reseau.off { color: var(--projection); font-weight: 600; }
+
+/* ---------- Contrôles : angles droits, trait d'encre ---------- */
+button, select, input { font: inherit; color: inherit; }
+button, select {
+  min-height: 44px; min-width: 44px; padding: .45rem .9rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  background: transparent; color: var(--texte);
+  border: 1px solid var(--texte); border-radius: 2px;
+  cursor: pointer;
+}
+select { background: var(--fond); }
+button:hover { background: var(--accent-clair); }
+button[aria-pressed="true"], .btn-plein { background: var(--texte); color: var(--fond); }
+.btn-plein:hover { background: var(--accent); border-color: var(--accent); }
+.contraste button[aria-pressed="true"], .contraste .btn-plein { background: var(--accent); color: #000; }
+
+/* ---------- Page ---------- */
+main { max-width: 50rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem) 5rem; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 1.3rem + 3.2vw, 3.4rem); line-height: 1.1; letter-spacing: -.015em; margin: 0 0 1rem; }
+h2 { font-size: 1.6rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
+h3 { font-size: 1.2rem; line-height: 1.3; margin: 1.5rem 0 .4rem; }
+p, li, dd { max-width: 68ch; }
+.intro, .chapeau { font-size: 1.2rem; color: var(--doux); }
+.meta, .note { font-size: .92rem; color: var(--doux); margin: .35rem 0; }
+.cle { font-weight: 600; }
+.fil { font-size: .92rem; color: var(--doux); margin: 0 0 .75rem; }
+
+/* ---------- Accueil : la question, puis le plan des salles ---------- */
+.question { display: flex; flex-wrap: wrap; gap: .5rem; margin: 2rem 0 .5rem; }
+.question label { flex-basis: 100%; font-family: var(--serif); font-size: 1.3rem; }
+.question input {
+  flex: 1 1 16rem; min-height: 56px; padding: .6rem .9rem;
+  background: var(--fond); color: var(--texte);
+  border: 1px solid var(--bord-fort); border-radius: 2px;
+}
+.question input::placeholder { color: var(--doux); }
+.question button { min-height: 56px; padding-inline: 1.6rem; font-weight: 600; }
+
+.apercu { margin: .25rem 0 1rem; color: var(--doux); }
+.lien { background: none; border: 0; padding: .3rem .1rem; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; text-align: start; }
+.lien:hover { background: none; text-decoration-thickness: 2px; }
+
+.exemples { display: flex; flex-direction: column; align-items: flex-start; gap: 0; color: var(--doux); }
+.exemples button {
+  border: 0; padding: .3rem 0; background: none; color: var(--accent);
+  text-decoration: underline; text-underline-offset: .2em; text-align: start;
+}
+.exemples button:hover { background: none; text-decoration-thickness: 2px; }
+
+.reponse:empty { display: none; }
+.reponse { margin: 1.5rem 0; padding: 1.25rem 1.5rem; background: var(--carte); border: 1px solid var(--bord); }
+.reponse h2 { margin-top: 0; }
+
+.salles { list-style: none; padding: 0; margin: 1rem 0 0; border-top: 1px solid var(--or); }
+.salles li { max-width: none; border-bottom: 1px solid var(--bord); }
+.salles a {
+  display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1.5rem;
+  padding: 1.25rem 0; color: var(--texte); text-decoration: none;
+}
+.salles a > * { grid-column: 2; }
+.salles .numero { grid-column: 1; grid-row: 1 / span 3; font-family: var(--serif); font-size: 1.05rem; color: var(--accent); padding-top: .2rem; font-variant-numeric: lining-nums tabular-nums; }
+.salles .titre-salle { font-family: var(--serif); font-size: 1.4rem; line-height: 1.25; }
+.salles .resume { color: var(--doux); margin: .25rem 0; }
+.salles a:hover .titre-salle { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+
+/* ---------- Statuts : forme + mot, jamais la couleur seule ---------- */
+.legende { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; list-style: none; font-size: .92rem; color: var(--doux); }
+.badge {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-family: var(--sans); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+}
+[dir="rtl"] .badge { letter-spacing: 0; font-size: .9rem; }
+.badge::before { content: ""; width: .65em; height: .65em; background: currentColor; flex: none; }
+.badge-reel { color: var(--reel); }
+.badge-reel::before { border-radius: 50%; }
+.badge-projection { color: var(--projection); }
+.badge-projection::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.badge-fiction { color: var(--fiction); }
+.badge-fiction::before { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 1.25rem 0; }
+.rappel { margin: 0 0 1rem; font-size: .95rem; color: var(--doux); }
+
+/* ---------- Frise : une colonne de dates, des cartels ---------- */
+.frise { list-style: none; padding: 0; margin: 2rem 0; border-top: 1px solid var(--or); }
+.frise > li { max-width: none; border-bottom: 1px solid var(--bord); }
+.etape { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 1.5rem; padding: 1.5rem 0; }
+.etape:focus { outline: 3px solid var(--focus); outline-offset: 4px; }
+.etape .annee {
+  margin: 0; font-family: var(--serif); font-size: 2.1rem; line-height: 1; color: var(--texte);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.etape .corps > :first-child { margin-top: 0; }
+.etape h2 { font-size: 1.45rem; margin: 0 0 .3rem; }
+.etape h3 { margin: 0 0 .3rem; }
+.cartel { margin: 0 0 .75rem; display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; }
+.etape.trouvee, .etape.en-lecture { background: var(--carte); outline: 1px solid var(--accent); padding-inline: 1rem; margin-inline: -1rem; }
+.etape.en-lecture { outline-width: 2px; }
+.etape details { margin: .75rem 0; }
+.etape summary { cursor: pointer; color: var(--accent); min-height: 44px; display: flex; align-items: center; }
+.etape summary:hover { text-decoration: underline; }
+.etape details h3 { font-size: 1rem; font-family: var(--sans); font-weight: 600; margin: .75rem 0 .2rem; }
+
+/* ---------- Notices encadrées : réponse, avis, simulateur, mode ---------- */
+.reponse-musee, .verdict, .simulateur, .mode {
+  margin: 1.75rem 0 2.25rem; padding: 1.25rem 1.5rem;
+  background: var(--carte); border: 1px solid var(--bord);
+}
+.reponse-musee { border-color: var(--accent); }
+.reponse-musee h2, .verdict h2, .simulateur h2 { margin-top: 0; }
+.reponse-musee .titre-objet { font-size: 1.45rem; margin: .5rem 0 .3rem; }
+.annee-courte { font-family: var(--serif); font-size: 1.15rem; font-variant-numeric: lining-nums tabular-nums; }
+
+.mode legend { font-family: var(--serif); font-size: 1.15rem; padding: 0 .4rem; }
+.mode label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-inline-end: 1.5rem; cursor: pointer; }
+.mode input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+
+/* ---------- Jeu : items, avis, lecture de la description, simulateur ---------- */
+.verdict-mini { font-size: .85rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+[dir="rtl"] .verdict-mini { letter-spacing: 0; }
+.verdict { border-width: 2px; border-color: currentColor; }
+.verdict p, .verdict li { color: var(--texte); }
+.verdict .meta { color: var(--doux); }
+.verdict-plausible { color: var(--reel); }
+.verdict-ambitieux { color: var(--projection); }
+.verdict-speculatif { color: var(--focus); }
+.verdict-inconnu { color: var(--doux); }
+.lecture dt { font-family: var(--serif); font-size: 1.1rem; margin-top: 1.25rem; }
+.lecture dd { margin: .4rem 0 0; padding-inline-start: 1rem; border-inline-start: 1px solid var(--or); }
+
+.curseurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem 2rem; }
+.curseur { display: flex; flex-direction: column; gap: .2rem; font-size: .95rem; }
+.curseur output { font-family: var(--serif); font-size: 1.1rem; font-variant-numeric: lining-nums tabular-nums; }
+.curseur input { width: 100%; min-height: 44px; accent-color: var(--accent); }
+
+/* ---------- Mesures ---------- */
+table { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: start; padding: .5rem .6rem; border-bottom: 1px solid var(--bord); }
+thead th { font-weight: 600; border-bottom-color: var(--or); }
+td.n, th.n { text-align: end; }
+.tableau { overflow-x: auto; }
+dl.fiche { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.5rem; }
+dl.fiche dt { color: var(--doux); }
+dl.fiche dd { margin: 0; }
+.noscript { padding: 1rem; text-align: center; }
+
+/* ---------- Petits écrans : la colonne des dates passe au-dessus ---------- */
+@media (max-width: 40rem) {
+  .reglages { margin-inline-start: 0; }
+  .etape, .salles a { grid-template-columns: minmax(0, 1fr); }
+  .etape .annee { font-size: 1.6rem; margin-bottom: .5rem; }
+  .salles .numero { grid-row: auto; grid-column: 1; }
+  .salles a > * { grid-column: 1; }
+  .reponse-musee, .verdict, .simulateur, .mode { padding: 1rem; }
+}
+
+/* ---------- Mouvement : un seul moment, le passage d'une salle à l'autre ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  ::view-transition-old(root) { animation: 140ms cubic-bezier(.4, 0, 1, 1) both sortie; }
+  ::view-transition-new(root) { animation: 260ms cubic-bezier(.16, 1, .3, 1) both entree; }
+  .verdict { transition: color .25s, border-color .25s; }
+}
+@keyframes sortie { to { opacity: 0; } }
+@keyframes entree { from { opacity: 0; transform: translateY(.5rem); } }
